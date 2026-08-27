@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Muddu Anna ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #eee2ff, #fff3d6);
+    color: #4b2142;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.card {
+    width: min(700px, 95%);
+    padding: 45px 30px;
+    background: rgba(255,255,255,0.82);
+    border-radius: 30px;
+    box-shadow: 0 15px 50px rgba(90,40,80,0.18);
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    font-size: clamp(2.2rem, 7vw, 4rem);
+    margin: 10px 0;
+}
+
+h2 {
+    font-size: 2rem;
+}
+
+p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+button {
+    border: none;
+    padding: 16px 30px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    background: #c84b8c;
+    color: white;
+    box-shadow: 0 7px 20px rgba(150,50,100,0.25);
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+.hidden {
+    display: none;
+}
+
+.lock {
+    font-size: 4rem;
+    animation: pulse 1.5s infinite;
+}
+
+.rakhi {
+    font-size: 5rem;
+    animation: float 2s ease-in-out infinite;
+}
+
+.heart {
+    display: inline-block;
+    animation: heartbeat 1.2s infinite;
+}
+
+.photo-box {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.photo-box img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.message {
+    background: #fff0f7;
+    padding: 25px;
+    border-radius: 20px;
+    margin: 25px 0;
+}
+
+.big {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    font-size: 25px;
+    animation: fall 4s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.12); }
+}
+
+@keyframes float {
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.25); }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width:600px) {
+    .photo-box {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK SCREEN -->
+<div id="lockScreen" class="page">
+    <div class="card">
+        <div class="lock">🔒</div>
+
+        <h1>Shhh... 🤫</h1>
+
+        <h2>Nan Muddu Anna ❤️</h2>
+
+        <p>
+            Someone has prepared a secret Raksha Bandhan surprise for you...
+        </p>
+
+        <p>
+            But you're trying to open it too early! 😂
+        </p>
+
+        <p>
+            ⏰ Your surprise unlocks at
+            <br>
+            <strong>28 August 2026 — 12:00 AM IST</strong>
+        </p>
+
+        <p id="countdown"></p>
+    </div>
+</div>
+
+
+<!-- SURPRISE -->
+<div id="surprise" class="hidden">
+
+    <div class="page">
+        <div class="card">
+
+            <div class="rakhi">🪢</div>
+
+            <h1>
+                Happy Raksha Bandhan
+                <span class="heart">❤️</span>
+            </h1>
+
+            <h2>To My Nan Muddu Anna 😭❤️</h2>
+
+            <p>
+                Okay Anna... you finally unlocked it! 😎🎉
+            </p>
+
+            <button onclick="nextPage()">
+                🎁 Open Your Surprise
+            </button>
+
+        </div>
+    </div>
+
+
+    <div id="page2" class="page hidden">
+        <div class="card">
+
+            <h1>😂 First of all...</h1>
+
+            <p class="big">
+                Congratulations!
+            </p>
+
+            <p>
+                You have officially survived another year
+                of having an annoying sibling. 🏆😂
+            </p>
+
+            <p>
+                And yes...
+                <br>
+                <strong>I'm still your favourite sibling. 😌</strong>
+            </p>
+
+            <button onclick="nextPage()">
+                Okay okay... continue 😭
+            </button>
+
+        </div>
+    </div>
+
+
+    <div id="page3" class="page hidden">
+        <div class="card">
+
+            <h1>📸 Our Memories</h1>
+
+            <p>
+                Add your favourite photos of you and your brother here!
+            </p>
+
+            <div class="photo-box">
+
+                <!-- Replace these with your own image files later -->
+                <img src="photo1.jpg" alt="Our memory">
+                <img src="photo2.jpg" alt="Our memory">
+
+            </div>
+
+            <button onclick="nextPage()">
+                One Last Thing ❤️
+            </button>
+
+        </div>
+    </div>
+
+
+    <div id="page4" class="page hidden">
+        <div class="card">
+
+            <h1>🥹❤️</h1>
+
+            <div class="message">
+
+                <h2>Dear Anna,</h2>
+
+                <p>
+                    You may annoy me sometimes...
+                    okay, MANY times. 😂
+                </p>
+
+                <p>
+                    But you're also one of the most important
+                    people in my life.
+                </p>
+
+                <p>
+                    No matter how much we fight, argue,
+                    tease each other or drive each other crazy,
+                    I'll always be your little sibling. ❤️
+                </p>
+
+                <p class="big">
+                    Happy Raksha Bandhan, Anna! 🪢❤️
+                </p>
+
+                <p>
+                    Love you lots! 🫶
+                </p>
+
+            </div>
+
+            <button onclick="celebrate()">
+                🎉 Final Surprise
+            </button>
+
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   RAKSHA BANDHAN LOCK
+   August 28, 2026 — 12:00 AM IST
+   ===================================================== */
+
+/*
+   India Standard Time is UTC+5:30.
+
+   28 August 2026, 12:00 AM IST
+   = 27 August 2026, 6:30 PM UTC
+*/
+
+const unlockTime = new Date("2026-08-27T18:30:00Z").getTime();
+
+
+function checkUnlock() {
+
+    const now = Date.now();
+    const difference = unlockTime - now;
+
+    if (difference <= 0) {
+
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("surprise").classList.remove("hidden");
+
+        return;
+    }
+
+    const hours = Math.floor(difference / (1000 * 60 * 60));
+    const minutes = Math.floor(
+        (difference % (1000 * 60 * 60)) / (1000 * 60)
+    );
+    const seconds = Math.floor(
+        (difference % (1000 * 60)) / 1000
+    );
+
+    document.getElementById("countdown").innerHTML =
+        `⏳ ${hours}h ${minutes}m ${seconds}s remaining`;
+
+}
+
+
+checkUnlock();
+setInterval(checkUnlock, 1000);
+
+
+/* =====================================================
+   PAGE NAVIGATION
+   ===================================================== */
+
+let currentPage = 1;
+
+function nextPage() {
+
+    const current = document.getElementById("page" + currentPage);
+
+    if (current) {
+        current.classList.add("hidden");
+    }
+
+    currentPage++;
+
+    const next = document.getElementById("page" + currentPage);
+
+    if (next) {
+        next.classList.remove("hidden");
+        window.scrollTo(0, 0);
+    }
+}
+
+
+/* =====================================================
+   CONFETTI
+   ===================================================== */
+
+function celebrate() {
+
+    for (let i = 0; i < 80; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        const emojis = ["❤️", "🎉", "✨", "💖", "🪢", "🌸"];
+
+        piece.innerText =
+            emojis[Math.floor(Math.random() * emojis.length)];
+
+        piece.style.left =
+            Math.random() * 100 + "vw";
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+            piece.remove();
+        }, 6000);
+    }
+
+    alert("Happy Raksha Bandhan, Nan Muddu Anna! ❤️🪢🎉");
+}
+
+</script>
+
+</body>
+</html>
