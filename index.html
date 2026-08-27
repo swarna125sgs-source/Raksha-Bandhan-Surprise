@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>For My Muddu Anna ❤️</title>
 
 <style>
@@ -31,7 +32,7 @@ body {
 .card {
     width: min(700px, 95%);
     padding: 45px 30px;
-    background: rgba(255,255,255,0.82);
+    background: rgba(255,255,255,0.86);
     border-radius: 30px;
     box-shadow: 0 15px 50px rgba(90,40,80,0.18);
     backdrop-filter: blur(10px);
@@ -72,7 +73,7 @@ button:hover {
 }
 
 .lock {
-    font-size: 4rem;
+    font-size: 5rem;
     animation: pulse 1.5s infinite;
 }
 
@@ -84,21 +85,6 @@ button:hover {
 .heart {
     display: inline-block;
     animation: heartbeat 1.2s infinite;
-}
-
-.photo-box {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    margin: 25px 0;
-}
-
-.photo-box img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 20px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
 }
 
 .message {
@@ -113,6 +99,12 @@ button:hover {
     font-weight: bold;
 }
 
+.countdown {
+    font-size: 1.7rem;
+    font-weight: bold;
+    margin: 25px 0;
+}
+
 .confetti {
     position: fixed;
     top: -20px;
@@ -122,15 +114,21 @@ button:hover {
 }
 
 @keyframes pulse {
-    50% { transform: scale(1.12); }
+    50% {
+        transform: scale(1.12);
+    }
 }
 
 @keyframes float {
-    50% { transform: translateY(-15px); }
+    50% {
+        transform: translateY(-15px);
+    }
 }
 
 @keyframes heartbeat {
-    50% { transform: scale(1.25); }
+    50% {
+        transform: scale(1.25);
+    }
 }
 
 @keyframes fall {
@@ -139,20 +137,17 @@ button:hover {
         opacity: 0;
     }
 }
-
-@media(max-width:600px) {
-    .photo-box {
-        grid-template-columns: 1fr;
-    }
-}
 </style>
 </head>
 
 <body>
 
 <!-- LOCK SCREEN -->
+
 <div id="lockScreen" class="page">
+
     <div class="card">
+
         <div class="lock">🔒</div>
 
         <h1>Shhh... 🤫</h1>
@@ -160,7 +155,8 @@ button:hover {
         <h2>Nan Muddu Anna ❤️</h2>
 
         <p>
-            Someone has prepared a secret Raksha Bandhan surprise for you...
+            Someone has prepared a secret Raksha Bandhan
+            surprise for you...
         </p>
 
         <p>
@@ -168,20 +164,36 @@ button:hover {
         </p>
 
         <p>
-            ⏰ Your surprise unlocks at
-            <br>
-            <strong>28 August 2026 — 12:00 AM IST</strong>
+            🎁 Your surprise unlocks at
         </p>
 
-        <p id="countdown"></p>
+        <p>
+            <strong>
+                28 August 2026 — 12:00 AM IST
+            </strong>
+        </p>
+
+        <div id="countdown" class="countdown">
+            Loading...
+        </div>
+
+        <p>
+            🤫 Don't tell anyone!
+        </p>
+
     </div>
+
 </div>
 
 
 <!-- SURPRISE -->
+
 <div id="surprise" class="hidden">
 
-    <div class="page">
+    <!-- PAGE 1 -->
+
+    <div id="page1" class="page">
+
         <div class="card">
 
             <div class="rakhi">🪢</div>
@@ -191,10 +203,13 @@ button:hover {
                 <span class="heart">❤️</span>
             </h1>
 
-            <h2>To My Nan Muddu Anna 😭❤️</h2>
+            <h2>
+                To My Nan Muddu Anna 😭❤️
+            </h2>
 
             <p>
-                Okay Anna... you finally unlocked it! 😎🎉
+                Okay Anna...
+                you finally unlocked it! 😎🎉
             </p>
 
             <button onclick="nextPage()">
@@ -202,27 +217,35 @@ button:hover {
             </button>
 
         </div>
+
     </div>
 
 
+    <!-- PAGE 2 -->
+
     <div id="page2" class="page hidden">
+
         <div class="card">
 
             <h1>😂 First of all...</h1>
 
             <p class="big">
-                Congratulations!
+                CONGRATULATIONS! 🏆
             </p>
 
             <p>
                 You have officially survived another year
-                of having an annoying sibling. 🏆😂
+                of having an annoying sibling.
             </p>
 
             <p>
-                And yes...
-                <br>
-                <strong>I'm still your favourite sibling. 😌</strong>
+                Honestly...
+                I deserve an award for tolerating you too. 😂
+            </p>
+
+            <p>
+                But don't get too excited...
+                I'm still going to annoy you tomorrow. 😌
             </p>
 
             <button onclick="nextPage()">
@@ -230,35 +253,14 @@ button:hover {
             </button>
 
         </div>
+
     </div>
 
+
+    <!-- PAGE 3 -->
 
     <div id="page3" class="page hidden">
-        <div class="card">
 
-            <h1>📸 Our Memories</h1>
-
-            <p>
-                Add your favourite photos of you and your brother here!
-            </p>
-
-            <div class="photo-box">
-
-                <!-- Replace these with your own image files later -->
-                <img src="photo1.jpg" alt="Our memory">
-                <img src="photo2.jpg" alt="Our memory">
-
-            </div>
-
-            <button onclick="nextPage()">
-                One Last Thing ❤️
-            </button>
-
-        </div>
-    </div>
-
-
-    <div id="page4" class="page hidden">
         <div class="card">
 
             <h1>🥹❤️</h1>
@@ -268,19 +270,24 @@ button:hover {
                 <h2>Dear Anna,</h2>
 
                 <p>
-                    You may annoy me sometimes...
-                    okay, MANY times. 😂
+                    We may fight.
+                    We may annoy each other.
+                    We may argue over the smallest things. 😂
                 </p>
 
                 <p>
-                    But you're also one of the most important
-                    people in my life.
+                    But underneath all that,
+                    you're someone who means a lot to me.
                 </p>
 
                 <p>
-                    No matter how much we fight, argue,
-                    tease each other or drive each other crazy,
-                    I'll always be your little sibling. ❤️
+                    No matter how much we tease each other,
+                    I'll always be there for you.
+                </p>
+
+                <p>
+                    I'm really lucky to have you as my brother.
+                    ❤️
                 </p>
 
                 <p class="big">
@@ -288,7 +295,8 @@ button:hover {
                 </p>
 
                 <p>
-                    Love you lots! 🫶
+                    Nan Muddu Anna,
+                    love you lots! 🫶
                 </p>
 
             </div>
@@ -298,6 +306,7 @@ button:hover {
             </button>
 
         </div>
+
     </div>
 
 </div>
@@ -305,111 +314,171 @@ button:hover {
 
 <script>
 
-/* =====================================================
-   RAKSHA BANDHAN LOCK
-   August 28, 2026 — 12:00 AM IST
-   ===================================================== */
-
 /*
-   India Standard Time is UTC+5:30.
+====================================================
+COUNTDOWN
+28 August 2026 — 12:00 AM IST
+====================================================
 
-   28 August 2026, 12:00 AM IST
-   = 27 August 2026, 6:30 PM UTC
+India Standard Time = UTC + 5:30
+
+Therefore:
+
+28 Aug 2026 00:00 IST
+=
+27 Aug 2026 18:30 UTC
 */
 
-const unlockTime = new Date("2026-08-27T18:30:00Z").getTime();
+const unlockTime =
+    new Date("2026-08-27T18:30:00Z").getTime();
 
 
 function checkUnlock() {
 
     const now = Date.now();
+
     const difference = unlockTime - now;
+
 
     if (difference <= 0) {
 
-        document.getElementById("lockScreen").style.display = "none";
-        document.getElementById("surprise").classList.remove("hidden");
+        document.getElementById("lockScreen")
+            .style.display = "none";
+
+        document.getElementById("surprise")
+            .classList.remove("hidden");
 
         return;
     }
 
-    const hours = Math.floor(difference / (1000 * 60 * 60));
-    const minutes = Math.floor(
-        (difference % (1000 * 60 * 60)) / (1000 * 60)
-    );
-    const seconds = Math.floor(
-        (difference % (1000 * 60)) / 1000
-    );
+
+    const days =
+        Math.floor(
+            difference / (1000 * 60 * 60 * 24)
+        );
+
+
+    const hours =
+        Math.floor(
+            (difference % (1000 * 60 * 60 * 24))
+            / (1000 * 60 * 60)
+        );
+
+
+    const minutes =
+        Math.floor(
+            (difference % (1000 * 60 * 60))
+            / (1000 * 60)
+        );
+
+
+    const seconds =
+        Math.floor(
+            (difference % (1000 * 60))
+            / 1000
+        );
+
 
     document.getElementById("countdown").innerHTML =
-        `⏳ ${hours}h ${minutes}m ${seconds}s remaining`;
-
+        `${days}d : ${hours}h : ${minutes}m : ${seconds}s`;
 }
 
 
 checkUnlock();
+
 setInterval(checkUnlock, 1000);
 
 
-/* =====================================================
-   PAGE NAVIGATION
-   ===================================================== */
+/*
+====================================================
+PAGE NAVIGATION
+====================================================
+*/
 
 let currentPage = 1;
 
+
 function nextPage() {
 
-    const current = document.getElementById("page" + currentPage);
+    document
+        .getElementById("page" + currentPage)
+        .classList.add("hidden");
 
-    if (current) {
-        current.classList.add("hidden");
-    }
 
     currentPage++;
 
-    const next = document.getElementById("page" + currentPage);
 
-    if (next) {
-        next.classList.remove("hidden");
-        window.scrollTo(0, 0);
-    }
+    document
+        .getElementById("page" + currentPage)
+        .classList.remove("hidden");
+
+
+    window.scrollTo(0, 0);
 }
 
 
-/* =====================================================
-   CONFETTI
-   ===================================================== */
+/*
+====================================================
+CONFETTI
+====================================================
+*/
 
 function celebrate() {
 
     for (let i = 0; i < 80; i++) {
 
-        const piece = document.createElement("div");
+        const piece =
+            document.createElement("div");
+
 
         piece.className = "confetti";
 
-        const emojis = ["❤️", "🎉", "✨", "💖", "🪢", "🌸"];
+
+        const emojis = [
+            "❤️",
+            "🎉",
+            "✨",
+            "💖",
+            "🪢",
+            "🌸"
+        ];
+
 
         piece.innerText =
-            emojis[Math.floor(Math.random() * emojis.length)];
+            emojis[
+                Math.floor(
+                    Math.random() * emojis.length
+                )
+            ];
+
 
         piece.style.left =
             Math.random() * 100 + "vw";
 
+
         piece.style.animationDuration =
             (2 + Math.random() * 3) + "s";
+
 
         piece.style.animationDelay =
             Math.random() * 1.5 + "s";
 
+
         document.body.appendChild(piece);
 
+
         setTimeout(() => {
+
             piece.remove();
+
         }, 6000);
+
     }
 
-    alert("Happy Raksha Bandhan, Nan Muddu Anna! ❤️🪢🎉");
+
+    alert(
+        "Happy Raksha Bandhan, Nan Muddu Anna! ❤️🪢🎉"
+    );
 }
 
 </script>
